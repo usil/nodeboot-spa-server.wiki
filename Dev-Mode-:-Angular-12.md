@@ -1,11 +1,13 @@
 This guide was created in Angular 12 but as of november 9 2021 it should now work also on Angular 13, only replace `@angular-builders/custom-webpack@12.1.3` with `@angular-builders/custom-webpack`.
 
-1. First create a new project: `ng new <project-name>`.
+In this example we were suppose an angular project name like: **acme-web**, required port **2000** and a variables file called: **settings.json**
+
+1. First create a new project: `ng new acme-web`.
 2. Then run: `npm i -D @angular-builders/custom-webpack@12.1.3`.
 3. Run: `npm install https://github.com/nodeboot/advanced-settings --save-dev`
 4. Create a `custom-webpack.config.js`:.
 
-``` javascript
+```javascript
 const EnvSettings = require('advanced-settings').EnvSettings;
 const envSettings = new EnvSettings();
 
@@ -29,7 +31,7 @@ module.exports = options;
 
 5. In your `angular.json` file add/replace:
 
-``` json
+```json
 "architect": {
 
         "build": {
@@ -43,7 +45,7 @@ module.exports = options;
 }
 ```
 
-``` json
+```json
 "serve": {
       "options": {
           "browserTarget": "build"
@@ -54,7 +56,7 @@ module.exports = options;
 
 6. Modify your main.ts to look like:
 
-``` typescript
+```typescript
 import { enableProdMode } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
@@ -81,21 +83,13 @@ fetch('/settings.json')
   })
 ```
 
-7. Add a `settings.json` file in the root. For more info about this file take a look at <https://github.com/nodeboot/advanced-settings/blob/main/README.md>
-
-``` json
-{
-  "serviceUrl": "http33ed",
-}
-```
-
-8. Finally modify your package.json scripts to look like:
+7. Finally modify your package.json scripts to look like:
 
 ```json
   "scripts": {
     "ng": "ng",
     "dev": "ng serve",
-    "start": "nodeboot-spa-server dist/test-setting-hack -s settings.json -p 2000 --allow-routes",
+    "start": "nodeboot-spa-server dist/acme-web -s settings.json -p 2000 --allow-routes",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
