@@ -15,4 +15,4 @@ Follow these steps to configure a /settings.json at developer stage:
 Specific configurations by framework:
 
 - Angular 12 & 13
-  - https://github.com/usil/nodeboot-spa-server/wiki/Dev-Mode-:-Angular-12
+  - https://github.com/usil/nodeboot-spa-server/wiki/settings.json-:-dev-mode-:-angular-12
