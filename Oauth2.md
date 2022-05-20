@@ -66,3 +66,13 @@ To use them use redirect, the login endpoint will create the session and redirec
 ## Start SPA server
 
 Start your spa with `nodeboot-spa-server dist/template-dashboard -s settings.json --serverSettings server-settings.json -p 2000 --allow-routes`.
+
+## How to refresh token
+
+Calling `/settings.json` will give you a `signedUserDetails` field with a `tokenStatus` field inside it. tokenStatus can have 3 values:
+
+| Value|  Description         |
+| -------------- |  ------------------- |
+| "created" |  The access token has been just created  |
+| "stable"  | The access token normal status |
+| "renewed"  | The access token has been refreshed |
